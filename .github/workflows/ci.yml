@@ -71,6 +71,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install YAML parser
+        run: python3 -m pip install --upgrade pyyaml
+
       - name: Validate YAML syntax
         run: |
           python3 -c "
@@ -118,3 +121,39 @@ jobs:
             exit 1
           fi
           echo "No npm/node artifacts found - OK!"
+
+  validate-buildathon-standards:
+    name: Validate Buildathon Standards
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check required workshop docs
+        run: |
+          echo "Checking buildathon documentation standards..."
+          test -f .ai/AGENT_POLICY.md
+          test -f .ai/PROMPTS/universal-engineering-prompt.md
+          test -f .github/PULL_REQUEST_TEMPLATE.md
+          test -f wiki/Home.md
+          test -f wiki/Track-1-Build-an-App.md
+          test -f wiki/Track-2-Free-Hosted-Website.md
+          test -f wiki/Track-3-Cloud-Native.md
+          test -f wiki/Deploy-Engines.md
+
+          grep -q "Build an App" README.md
+          grep -q "Build a Free Hosted Website" README.md
+          grep -q "Cloud Native" README.md
+          grep -q "GitHub Wiki" README.md
+
+          grep -q "Forge Marketplace" wiki/Track-1-Build-an-App.md
+          grep -q "ForgeWeb" wiki/Track-2-Free-Hosted-Website.md
+          grep -q "buildly-core" wiki/Track-3-Cloud-Native.md
+          grep -q "Deploy Engines" wiki/Deploy-Engines.md
+
+          grep -q "Labs Prompt" .ai/AGENT_POLICY.md
+          grep -q "Docker-first validation" .ai/PROMPTS/universal-engineering-prompt.md
+          grep -q "Buildathon Readiness" .github/PULL_REQUEST_TEMPLATE.md
+          grep -q "ops/Dockerfile.app" .github/copilot-instructions.md
+          echo "Buildathon documentation standards present."

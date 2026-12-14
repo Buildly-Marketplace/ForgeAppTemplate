@@ -19,6 +19,7 @@ assignees: ''
 **Type:** (feature/bug/punchlist)
 **ID:** 
 **Link:** 
+**Labs Prompt:**
 
 ---
 
@@ -43,15 +44,28 @@ assignees: ''
 
 ---
 
+## Buildathon Track
+
+- [ ] Track 1: Build an App
+- [ ] Track 2: Build a Free Hosted Website
+- [ ] Track 3: Cloud Native
+
+**Deploy Engine:** (Forge Marketplace / GitHub Pages / cloud-native / other)
+
+---
+
 ## Constraints
 
 ### Technical Constraints
 <!-- Technical limitations or requirements -->
-- 
+- Track 1: keep first version compatible with `src/index.html`, `src/server.py`, `ops/Dockerfile.app`, and port `8000`.
+- Track 2: keep ForgeWeb admin local and publish generated `website/` content through GitHub Pages.
+- Track 3: document service boundaries, data ownership, secrets, and cloud-native deployment assumptions.
 
 ### Code Constraints
 <!-- Coding standards or patterns to follow -->
-- 
+- Preserve or update `data-testid` hooks and Robot Framework tests together.
+- Keep changes small enough for a participant to explain during review.
 
 ### Scope Constraints
 <!-- What's explicitly out of scope -->
@@ -84,11 +98,17 @@ assignees: ''
 - [ ] Unit tests
 - [ ] Integration tests
 - [ ] E2E tests
+- [ ] Docker-first validation
+- [ ] Screenshot generation
+- [ ] GitHub Pages publish check
+- [ ] Cloud-native smoke test
 
 ### Documentation Required
 - [ ] Inline comments
 - [ ] README updates
 - [ ] API documentation
+- [ ] devdocs updates
+- [ ] Deployment notes
 
 ---
 
@@ -115,4 +135,3 @@ assignees: ''
 ## Additional Notes
 
 <!-- Any other relevant information -->
-

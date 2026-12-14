@@ -30,6 +30,13 @@ This review document enforces **human understanding** of code changes. No PR may
 - [ ] 
 - [ ] 
 
+### Labs / Prompt Traceability
+- [ ] Labs feature or GitHub issue is linked
+- [ ] Initial AI prompt is attached, linked, or summarized
+- [ ] Scope matches the Labs feature and does not drift into unrelated work
+- [ ] Track is clear: Build an App, Build a Free Hosted Website, or Cloud Native
+- [ ] Deploy engine is documented
+
 ---
 
 ## Implementation Understanding
@@ -100,6 +107,8 @@ This review document enforces **human understanding** of code changes. No PR may
 - [ ] Integration tests cover interactions
 - [ ] Edge cases are tested
 - [ ] Error paths are tested
+- [ ] Robot Framework E2E tests cover changed user flow
+- [ ] Screenshots were regenerated for visible UI changes
 
 ### Test Quality
 - [ ] Tests are clear and readable
@@ -109,6 +118,19 @@ This review document enforces **human understanding** of code changes. No PR may
 ### Manual Verification
 <!-- What did you manually test? -->
 - 
+
+---
+
+## Buildathon Deployment Readiness
+
+- [ ] Track 1: app still runs through `src/server.py`
+- [ ] Track 1: Docker image builds from `ops/Dockerfile.app`
+- [ ] Track 1: app listens on container port `8000`
+- [ ] Track 1: `./scripts/test-e2e-docker.sh` passed or blocker is documented
+- [ ] Track 1: `./scripts/screenshots-docker.sh` passed or blocker is documented
+- [ ] Track 2: GitHub Pages publish path and custom domain notes are documented
+- [ ] Track 3: cloud-native deployment target, secrets, rollback, and scale notes are documented
+- [ ] Cleanup/cost notes are documented if applicable
 
 ---
 

@@ -10,6 +10,17 @@
 ## Labs Link
 
 **URL:** <LABS_URL>
+**Initial AI Prompt:** <PROMPT_URL_OR_SUMMARY>
+
+---
+
+## Buildathon Track
+
+- [ ] Track 1: Build an App
+- [ ] Track 2: Build a Free Hosted Website
+- [ ] Track 3: Cloud Native
+
+**Deploy Engine:** Forge Marketplace | GitHub Pages | Cloud Native | Other | None
 
 ---
 
@@ -34,6 +45,16 @@
 
 ### Out of Scope
 - 
+
+---
+
+## Buildathon Constraints
+
+- [ ] Small enough for a participant to explain in 2-3 minutes
+- [ ] Track 1: first version can run in the Python static server
+- [ ] Track 1: Docker image builds from `ops/Dockerfile.app` and listens on port `8000`
+- [ ] Track 2: generated `website/` content can publish through GitHub Pages
+- [ ] Track 3: service boundaries, data ownership, secrets, and cloud target are documented
 
 ---
 
@@ -111,6 +132,10 @@
 ### E2E Tests
 - 
 
+### Docker Validation
+- [ ] `./scripts/test-e2e-docker.sh`
+- [ ] `./scripts/screenshots-docker.sh`
+
 ### Manual Testing
 - 
 
@@ -159,6 +184,7 @@
 - PRs: 
 - ADRs: 
 - Design Docs: 
+- Deploy Engine: Forge Marketplace | GitHub Pages | Cloud Native | Other | None
 
 ---
 

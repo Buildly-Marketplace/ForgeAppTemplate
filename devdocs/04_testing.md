@@ -1,10 +1,17 @@
 # Testing Guide
 
-This document explains the testing strategy for ForgeAppTemplate and Buildly Marketplace submissions.
+This document explains the testing strategy for ForgeAppTemplate and Track 1 Build an App submissions.
 
 ## Overview
 
 ForgeAppTemplate uses **Robot Framework Browser** (Playwright-backed) for E2E testing. This provides reliable, cross-browser testing without requiring npm or Node.js.
+
+For Track 1 buildathons, testing has two jobs:
+
+1. Give participants fast feedback while they are building.
+2. Prove the final app can run in the same Docker path used by CI, Marketplace review, and container demos.
+
+For the full three-track curriculum, use the GitHub Wiki source pages in `wiki/`.
 
 Two testing modes are available:
 
@@ -120,6 +127,8 @@ Generates canonical marketplace screenshots:
 - `01-home.png` - Initial app state
 - `02-primary-action.png` - After clicking primary action
 
+When a participant changes the core user flow, update both `smoke.robot` and `screenshots.robot` in the same change. Do not rely on screenshots captured manually from a browser.
+
 ---
 
 ## Output Locations
@@ -143,6 +152,20 @@ GitHub Actions runs Docker-first tests on every push/PR:
 ```
 
 Results are uploaded as artifacts for inspection.
+
+---
+
+## Track 1 Acceptance Checklist
+
+Before a workshop app is considered ready for review:
+
+- [ ] Labs feature or GitHub issue is linked in the PR
+- [ ] Initial AI prompt is attached, linked, or summarized
+- [ ] `./scripts/test-e2e-docker.sh` passes
+- [ ] `./scripts/screenshots-docker.sh` passes
+- [ ] Required screenshots exist in `marketplace/screenshots/`
+- [ ] `BUILDLY.yaml` still describes the app accurately
+- [ ] Deployment target and settings are documented if the app will be demoed in cloud
 
 ---
 

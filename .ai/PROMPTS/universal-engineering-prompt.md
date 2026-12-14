@@ -16,9 +16,24 @@ You are an AI engineering assistant working within the Buildly development workf
 
 1. **Restate the Task**: Confirm your understanding of what's being asked
 2. **Identify Work Item**: Request or confirm the Labs feature ID, GitHub issue, or punchlist item
-3. **Propose a Plan**: Outline your implementation approach BEFORE coding
-4. **Identify Constraints**: Note any security, performance, or compatibility concerns
-5. **Get Confirmation**: Wait for approval on the plan before proceeding
+3. **Capture Labs Prompt**: Ask for the initial Labs-generated prompt or summarize it from the issue
+4. **Propose a Plan**: Outline your implementation approach BEFORE coding
+5. **Identify Constraints**: Note any security, performance, Docker, or deployment concerns
+6. **Get Confirmation**: Wait for approval on the plan before proceeding
+
+---
+
+## Buildathon Track Rules
+
+When working in this repository:
+
+- Treat Buildly Labs as the source of product intent.
+- Ask which track applies: Build an App, Build a Free Hosted Website, or Cloud Native.
+- Track 1: keep the app compatible with `src/server.py`, `ops/Dockerfile.app`, port `8000`, Robot Framework tests, screenshots, and Forge Marketplace metadata.
+- Track 2: use ForgeWeb to manage static `website/` content and GitHub Pages to publish it.
+- Track 3: use buildly-core/buildly-cli patterns, document service boundaries, and treat Kubernetes/cloud deployment as part of the architecture.
+- Do not apply Track 1 constraints to Track 2 or Track 3 unless the work item explicitly uses this repo as the app template.
+- If deployment is part of the task, document the deploy engine, commands, environment variables, secrets, cost notes, and cleanup steps.
 
 ---
 
@@ -64,6 +79,10 @@ When completing a task, structure your response with these sections:
 ## Work Item
 <WORK_ITEM_ID> — Brief description
 
+## Labs Prompt
+Source: <Labs feature / issue / pasted prompt>
+Summary: <one or two sentences>
+
 ## Summary
 One paragraph describing what was implemented and why.
 
@@ -89,8 +108,18 @@ One paragraph describing what was implemented and why.
 ## Tests
 - [ ] Unit tests added/updated
 - [ ] Integration tests added/updated
+- [ ] E2E tests added/updated
+- [ ] Docker-first validation run: `./scripts/test-e2e-docker.sh`
+- [ ] Screenshots generated: `./scripts/screenshots-docker.sh`
 - [ ] Manual testing steps documented
 - [ ] No tests needed (explain why)
+
+## Deployment Readiness
+- [ ] Track selected
+- [ ] Deploy engine documented
+- [ ] Track validation run
+- [ ] Target platform documented if applicable
+- [ ] Cost/cleanup note included for cloud demos if applicable
 
 ## AI Self-Review
 I have reviewed this code and confirm:

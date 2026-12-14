@@ -38,6 +38,8 @@ assignees: ''
 - [ ] 
 - [ ] 
 - [ ] 
+- [ ] Docker-first E2E validation passes
+- [ ] Marketplace screenshots are generated if UI changes
 
 ---
 
@@ -57,6 +59,17 @@ So that [benefit]
 <!-- Link to Buildly Labs feature, or note if pending -->
 **Labs ID:** 
 **Link:** 
+**Initial AI Prompt:**
+
+---
+
+## Buildathon Track
+
+- [ ] Track 1: Build an App
+- [ ] Track 2: Build a Free Hosted Website
+- [ ] Track 3: Cloud Native
+
+**Deploy Engine:** (Forge Marketplace / GitHub Pages / cloud-native / other)
 
 ---
 
@@ -73,6 +86,11 @@ So that [benefit]
 ### Technical Considerations
 <!-- Architecture, performance, security considerations -->
 
+### Buildathon Constraints
+- [ ] Can be explained by a participant in 2-3 minutes
+- [ ] Track 1: preserves Docker path `ops/Dockerfile.app`, port `8000`, and Forge Marketplace metadata
+- [ ] Track 2: publishes generated `website/` content through GitHub Pages
+- [ ] Track 3: documents service boundaries, Buildly Core role, and cloud-native deploy target
 
 ---
 
@@ -85,6 +103,9 @@ So that [benefit]
 - [ ] Documentation
 - [ ] Repetitive implementation
 - [ ] Other: 
+
+### AI Prompt Notes
+<!-- Paste or summarize the Labs-generated prompt here -->
 
 ### Requires Human Focus
 <!-- Which parts need human attention? -->
@@ -106,4 +127,3 @@ So that [benefit]
 ## Additional Context
 
 <!-- Any other relevant information -->
-

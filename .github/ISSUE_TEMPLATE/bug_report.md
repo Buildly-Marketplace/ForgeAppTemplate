@@ -52,6 +52,8 @@ assignees: ''
 - **Browser:** 
 - **Version/Commit:** 
 - **Environment:** (local/staging/production)
+- **Run Mode:** (python/docker/cloud)
+- **Cloud Provider:** (none/GCP/AWS/DigitalOcean/other)
 
 ---
 
@@ -78,6 +80,13 @@ assignees: ''
 ## Logs / Screenshots / Recordings
 
 <!-- Attach relevant logs, screenshots, or screen recordings -->
+
+### Commands Run
+```bash
+# Paste the exact command(s), for example:
+./ops/startup.sh status docker
+./scripts/test-e2e-docker.sh
+```
 
 <details>
 <summary>Error Logs</summary>
@@ -107,4 +116,3 @@ Paste logs here
 ## Additional Context
 
 <!-- Any other relevant information -->
-

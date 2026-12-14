@@ -24,6 +24,15 @@
 - Avoid premature optimization
 - Don't assume missing context
 
+### Buildathon Track Constraints
+- Use Buildly Labs feature details as the source of product intent
+- Identify the track before implementing: Build an App, Build a Free Hosted Website, or Cloud Native
+- For Track 1, preserve or update `data-testid` hooks and Robot Framework tests together
+- For Track 1, keep Docker deployment compatible with `ops/Dockerfile.app` and port `8000`
+- For Track 2, keep ForgeWeb admin local and publish generated `website/` content through GitHub Pages
+- For Track 3, document service boundaries, data ownership, secrets, and cloud-native deployment assumptions
+- Update README or devdocs when run, test, screenshot, or deployment steps change
+
 ---
 
 ## High-Caution Areas
@@ -86,9 +95,10 @@ calc = lambda x: sum(i.p for i in x)
 ## Testing
 
 When generating code, also suggest:
-- Relevant unit tests
-- Edge case tests
-- Integration tests if applicable
+- Robot Framework E2E tests for changed user flows
+- Screenshot generation updates for visible UI changes
+- Docker-first validation with `./scripts/test-e2e-docker.sh`
+- Python-first checks for fast local iteration when useful
 
 ### Test Template
 ```python
@@ -144,6 +154,8 @@ type(scope): brief description
 - Another detail
 
 Work-Item: <ID>
+Labs-Prompt: <source or summary>
+AI-assisted: yes/no
 ```
 
 Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `style`

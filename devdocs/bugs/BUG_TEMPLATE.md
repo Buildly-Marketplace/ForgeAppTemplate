@@ -11,6 +11,7 @@
 ## Issue Link
 
 **GitHub Issue:** <ISSUE_URL>
+**Labs Feature:** <LABS_URL_OR_NA>
 
 ---
 
@@ -18,6 +19,19 @@
 
 <!-- One-paragraph summary of the bug -->
 
+
+---
+
+## Reproduction Context
+
+- **Run Mode:** Python | Docker | Cloud
+- **Cloud Provider:** None | GCP | AWS | DigitalOcean | Other
+- **Command(s):**
+  ```bash
+  # Paste exact command(s)
+  ```
+- **Expected Result:**
+- **Actual Result:**
 
 ---
 
@@ -92,6 +106,10 @@
 
 ### E2E Tests
 - [ ] `test_file.robot::Test Name` — Description
+
+### Docker / Screenshot Validation
+- [ ] `./scripts/test-e2e-docker.sh`
+- [ ] `./scripts/screenshots-docker.sh`
 
 ### Manual Verification
 - [ ] Step 1

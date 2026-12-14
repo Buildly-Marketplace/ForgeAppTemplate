@@ -1,182 +1,103 @@
 # ForgeAppTemplate
 
-A minimal starter template for Buildly Marketplace submissions with Robot Framework Browser tests.
+A Buildly Forge starter repository for buildathons and hackathons.
 
-[![CI](https://github.com/Buildly-Marketplace/ForgeAppTemplate/actions/workflows/ci.yml/badge.svg)](https://github.com/Buildly-Marketplace/ForgeAppTemplate/actions/workflows/ci.yml)
+This repo is the working template for **Track 1: Build an App**. The larger program now has three tracks, each with its own deploy engine and workflow:
 
-## Features
+1. **Build an App** - build a self-contained Docker app from this marketplace template and submit it to Forge Marketplace.
+2. **Build a Free Hosted Website** - use GitHub Pages and ForgeWeb to create a free static website with a custom URL, edit it locally, and publish changes through GitHub Pages.
+3. **Cloud Native** - use `buildly-core`, `buildly-cli`, AI-assisted service generation, and cloud-native deployment tooling to build scalable microservice apps.
 
-- **Robot Framework Browser** (Playwright-backed) for E2E testing
-- **No npm required** - uses `robotframework-browser-batteries`
-- **Two test modes**: Docker-first (CI) and Python-first (local dev)
-- **Single control script** for start/stop/restart/status
-- **Automatic screenshot generation** for Marketplace listings
-- **GitHub Actions CI** with artifact uploads
+## Documentation Home
 
-## Quick Start
+Long-form workshop docs should live in the repository's built-in GitHub Wiki.
 
-### Using Docker (Recommended)
+This repo keeps wiki source pages in `wiki/` so changes can be reviewed in pull requests before being published to the GitHub Wiki. The GitHub Wiki itself is a separate repository at:
 
-```bash
-# Start the app
-./ops/startup.sh start docker
-
-# Check status
-./ops/startup.sh status docker
-
-# Run E2E tests
-./scripts/test-e2e-docker.sh
-
-# Generate screenshots
-./scripts/screenshots-docker.sh
-
-# Stop
-./ops/startup.sh stop docker
+```text
+https://github.com/Buildly-Marketplace/ForgeAppTemplate.wiki.git
 ```
 
-### Using Python (Local Development)
+If the wiki has not been initialized yet, create the first page from the GitHub UI: repository -> Wiki -> Create the first page. After that, the sync workflow can publish the pages in `wiki/`.
 
-```bash
-# Start the app (auto-selects available port 8000-9000)
-./ops/startup.sh start python
+Start with:
 
-# Check status
-./ops/startup.sh status python
+- [wiki/Home.md](wiki/Home.md)
+- [wiki/Track-1-Build-an-App.md](wiki/Track-1-Build-an-App.md)
+- [wiki/Track-2-Free-Hosted-Website.md](wiki/Track-2-Free-Hosted-Website.md)
+- [wiki/Track-3-Cloud-Native.md](wiki/Track-3-Cloud-Native.md)
+- [wiki/Deploy-Engines.md](wiki/Deploy-Engines.md)
 
-# Run E2E tests
-./scripts/test-e2e-python.sh
+GitHub references:
 
-# Generate screenshots
-./scripts/screenshots-python.sh
+- [About GitHub Wikis](https://docs.github.com/communities/documenting-your-project-with-wikis/about-wikis)
+- [Adding or editing wiki pages](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages)
+- [GitHub Pages quickstart](https://docs.github.com/pages/quickstart)
+- [Configuring a custom domain for GitHub Pages](https://docs.github.com/articles/setting-up-a-custom-domain-with-pages)
 
-# Stop
-./ops/startup.sh stop python
-```
+## Track 1 Quick Start: Build an App
 
-### Specifying a Port
+Use this repository when the goal is a containerized app that can be submitted to Forge Marketplace.
 
-```bash
-./ops/startup.sh start python --port 8080
-./ops/startup.sh start docker --port 8080
-```
-
-## Project Structure
-
-```
-ForgeAppTemplate/
-├── BUILDLY.yaml              # Marketplace manifest
-├── README.md
-├── .github/workflows/ci.yml  # GitHub Actions CI
-│
-├── ops/                      # Operations
-│   ├── startup.sh            # Single control script
-│   ├── docker-compose.yml
-│   ├── Dockerfile.app
-│   └── Dockerfile.e2e
-│
-├── scripts/                  # Test scripts
-│   ├── test-e2e-docker.sh
-│   ├── test-e2e-python.sh
-│   ├── screenshots-docker.sh
-│   └── screenshots-python.sh
-│
-├── src/                      # Application source
-│   ├── server.py
-│   └── index.html
-│
-├── tests/robot/              # Robot Framework tests
-│   ├── requirements.txt
-│   ├── smoke.robot
-│   └── screenshots.robot
-│
-├── marketplace/screenshots/  # Generated screenshots
-│   ├── 01-home.png
-│   └── 02-primary-action.png
-│
-├── artifacts/                # Test outputs (gitignored)
-│   └── robot/
-│
-└── devdocs/                  # Developer documentation
-    ├── 04_testing.md
-    └── 05_marketplace_manifest.md
-```
-
-## Test Modes
-
-| Mode | Best For | Pros | Cons |
-|------|----------|------|------|
-| **Docker-first** | CI, reproducibility | Zero local deps, matches CI | Slower startup |
-| **Python-first** | Local development | Fast iteration | May drift from CI |
-
-See [devdocs/04_testing.md](devdocs/04_testing.md) for detailed comparison.
-
-## Output Locations
-
-| Output | Location | Git Status |
-|--------|----------|------------|
-| Robot reports | `artifacts/robot/` | Ignored |
-| Screenshots | `marketplace/screenshots/` | **Tracked** |
-| Python venv | `.venv/` | Ignored |
-| Port state | `.forge-port` | Ignored |
-| Python server log | `.forge-python.log` | Ignored |
-
-## Marketplace Acceptance Contract
-
-Submissions must satisfy requirements defined in `BUILDLY.yaml`:
-
-1. **Tests pass**: `./scripts/test-e2e-docker.sh` exits 0
-2. **Screenshots generated**: Required files exist in `marketplace/screenshots/`
-3. **Manifest valid**: `BUILDLY.yaml` contains required fields
-4. **No npm**: No `package.json` or `node_modules`
-
-See [devdocs/05_marketplace_manifest.md](devdocs/05_marketplace_manifest.md) for full specification.
-
-## UI Test Hooks
-
-The app uses `data-testid` attributes for stable test selectors:
-
-| Hook | Element | Purpose |
-|------|---------|---------|
-| `app-root` | Main container | Verify app loads |
-| `primary-action` | CTA button | Test interaction |
-| `panel` | Content panel | Verify state change |
-
-## Scripts Reference
-
-### ops/startup.sh
-
-```bash
-./ops/startup.sh <command> <mode> [--port PORT]
-
-Commands: start, stop, restart, status, help
-Modes: python, docker
-```
-
-### Test Scripts
-
-```bash
-./scripts/test-e2e-docker.sh      # Docker E2E tests
-./scripts/test-e2e-python.sh      # Python E2E tests (app must be running)
-./scripts/screenshots-docker.sh   # Docker screenshot generation
-./scripts/screenshots-python.sh   # Python screenshot generation (app must be running)
-```
-
-## Making Scripts Executable
-
-After cloning:
+### Docker Mode
 
 ```bash
 chmod +x ops/startup.sh scripts/*.sh
+
+./ops/startup.sh start docker
+./ops/startup.sh status docker
+./scripts/test-e2e-docker.sh
+./scripts/screenshots-docker.sh
+./ops/startup.sh stop docker
 ```
 
-## Requirements
-
-### Docker Mode
-- Docker Desktop or Docker Engine with Compose
-
 ### Python Mode
-- Python 3.10+
-- System dependencies for Playwright (usually auto-installed)
+
+```bash
+chmod +x ops/startup.sh scripts/*.sh
+
+./ops/startup.sh start python
+./ops/startup.sh status python
+./scripts/test-e2e-python.sh
+./scripts/screenshots-python.sh
+./ops/startup.sh stop python
+```
+
+### Build the App Image
+
+```bash
+docker build -f ops/Dockerfile.app -t forge-app-template:local .
+docker run --rm -p 8000:8000 forge-app-template:local
+```
+
+Open `http://localhost:8000`.
+
+## Repository Map
+
+```text
+BUILDLY.yaml                         Marketplace manifest
+src/                                 App source for Track 1
+ops/                                 Docker, Compose, and startup scripts
+scripts/                             Test and screenshot runners
+tests/robot/                         Robot Framework E2E tests
+marketplace/screenshots/             Generated marketplace screenshots
+wiki/                                Source pages for GitHub Wiki
+.ai/                                 AI policy and reusable prompts
+.github/                             CI, issue templates, PR template, wiki sync
+devdocs/                             Repo-local standards and templates
+```
+
+## Track 1 Acceptance Contract
+
+Submissions based on this template should satisfy:
+
+1. `BUILDLY.yaml` accurately describes the app.
+2. `./scripts/test-e2e-docker.sh` exits `0`.
+3. `./scripts/screenshots-docker.sh` generates required screenshots.
+4. `marketplace/screenshots/01-home.png` exists.
+5. `marketplace/screenshots/02-primary-action.png` exists.
+6. No `package.json`, `package-lock.json`, or `node_modules` are added.
+7. The app container listens on port `8000`.
 
 ## License
 
